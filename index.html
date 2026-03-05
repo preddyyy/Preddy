@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Premium Personalized Website</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(135deg,#ffdce8,#fff4f8);min-height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.card{width:92%;max-width:430px;background:rgba(255,255,255,.96);border-radius:24px;padding:28px 20px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.12);position:relative}
+h1{font-size:28px;color:#d63384;margin-bottom:12px}
+p{color:#666;margin-bottom:16px}
+button{border:none;padding:14px 28px;border-radius:30px;cursor:pointer;font-size:16px;margin:8px;transition:.3s}
+.yes{background:#d63384;color:white}.no{background:#eee}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:12px 0}
+.progress{height:10px;background:#f2d2df;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-bar{height:100%;width:0;background:#d63384;border-radius:20px;transition:.4s}
+.hidden{display:none} img{width:100%;border-radius:18px;margin-top:14px}
+.heart{position:absolute;color:pink;animation:float 5s linear infinite}
+@keyframes float{from{transform:translateY(100vh);opacity:1}to{transform:translateY(-10vh);opacity:0}}
+</style>
+</head>
+<body>
+<form name="loveform" method="POST" data-netlify="true" class="card">
+<input type="hidden" name="form-name" value="loveform">
+
+<div id="step1">
+<h1>Welcome 💖</h1>
+<p>Enter password</p>
+<input type="password" id="password" placeholder="Password">
+<button type="button" class="yes" onclick="unlock()">Unlock</button>
+</div>
+
+<div id="step2" class="hidden">
+<h1>Love Meter 💕</h1>
+<div class="progress"><div class="progress-bar" id="bar"></div></div>
+<p id="lovePercent">0%</p>
+<button type="button" class="yes" onclick="increaseLove()">Tap</button>
+</div>
+
+<div id="step3" class="hidden">
+<h1>Quiz 📝</h1>
+<div id="questionBox" style="font-size:22px;margin:20px 0"></div>
+<input id="answerBox" name="response" placeholder="Type answer">
+<button type="button" class="yes" onclick="nextQuestion()">Next</button>
+</div>
+
+<div id="step4" class="hidden">
+<h1>Our Memory 📸</h1>
+<img src="your-image.jpg">
+<button type="button" class="yes" onclick="nextStep()">Continue</button>
+</div>
+
+<div id="step5" class="hidden">
+<h1>Final 💘</h1>
+<p>Will you always stay?</p>
+<button type="submit" class="yes">Yes ❤️</button>
+<button type="button" class="no" id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+</form>
+
+<script>
+const correctPassword='1234';
+const questions=[
+'What is our best memory?',
+'Where did we first meet?',
+'What nickname do you call me?'
+];
+let love=0,q=0;
+
+function unlock(){
+if(password.value===correctPassword){step1.classList.add('hidden');step2.classList.remove('hidden')}else alert('Wrong password')
+}
+
+function increaseLove(){
+love+=20;if(love>100)love=100;
+bar.style.width=love+'%';lovePercent.innerText=love+'%';
+if(love===100){step2.classList.add('hidden');step3.classList.remove('hidden');questionBox.innerText=questions[q]}
+}
+
+function nextQuestion(){
+q++;
+if(q<questions.length){questionBox.innerText=questions[q];answerBox.value=''}
+else{step3.classList.add('hidden');step4.classList.remove('hidden')}
+}
+
+function nextStep(){step4.classList.add('hidden');step5.classList.remove('hidden')}
+
+function moveNo(){
+noBtn.style.position='absolute';
+noBtn.style.left=Math.random()*250+'px';
+noBtn.style.top=Math.random()*250+'px';
+}
+
+setInterval(()=>{
+const h=document.createElement('div');
+h.className='heart';h.innerHTML='💖';
+h.style.left=Math.random()*100+'vw';
+h.style.fontSize=(Math.random()*20+12)+'px';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000)
+},350)
+</script>
+</body>
+</html>
